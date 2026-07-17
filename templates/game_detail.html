@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ game.title }}</title>
+</head>
+<body>
+    <a href="{{ url_for('index') }}">← Назад к каталогу</a>
+
+    <h1>{{ game.title }}</h1>
+
+    {% if game.background_image %}
+    <img src="{{ game.background_image }}" alt="{{ game.title }}" width="400">
+    {% endif %}
+
+    <p><strong>Платформы:</strong> {{ game.platforms|map(attribute='name')|join(', ') }}</p>
+    <p><strong>Дата выхода:</strong> {{ game.released or 'неизвестно' }}</p>
+    <p><strong>Рейтинг:</strong> {{ game.rating or 'нет данных' }}</p>
+</body>
+</html>
